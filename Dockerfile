@@ -1,3 +1,17 @@
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY prisma ./prisma
+COPY tsconfig*.json ./
+COPY src ./src
+
+RUN npm run build
+RUN npx prisma generate
+
 FROM node:22-alpine AS runner
 
 WORKDIR /app
@@ -6,7 +20,7 @@ COPY package*.json ./
 RUN npm ci --only=production
 
 COPY prisma ./prisma
-COPY src/generated ./src/generated
+COPY --from=builder /app/src/generated ./src/generated
 RUN npx prisma generate
 
 COPY --from=builder /app/dist ./dist
