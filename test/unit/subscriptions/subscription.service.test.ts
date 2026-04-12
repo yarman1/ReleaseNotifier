@@ -1,13 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { SubscriptionService } from '@/modules/subscriptions/subscription.service';
-import { SubscriptionStatus } from '@/generated/prisma/client';
-import type { Subscription } from '@/generated/prisma/client';
-import * as github from '@/lib/github';
-import * as mailerNotifications from '@/lib/mailer-notifications';
+import { SubscriptionService } from '../../../src/modules/subscriptions/subscription.service';
+import { SubscriptionStatus } from '../../../src/generated/prisma/client';
+import type { Subscription } from '../../../src/generated/prisma/client';
+import * as github from '../../../src/lib/github';
+import * as mailerNotifications from '../../../src/lib/mailer-notifications';
 import createError from 'http-errors';
 
-vi.mock('@/lib/github');
-vi.mock('@/lib/mailer-notifications');
+vi.mock('../../../src/lib/github');
+vi.mock('../../../src/lib/mailer-notifications');
 
 const mockRepository = {
   findByEmailAndRepo: vi.fn(),

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { checkRepoExists, getLatestReleaseTag } from '@/lib/github';
+import { checkRepoExists, getLatestReleaseTag } from '../../../src/lib/github';
 import createError from 'http-errors';
 import type { FastifyBaseLogger } from 'fastify';
 import type Redis from 'ioredis';

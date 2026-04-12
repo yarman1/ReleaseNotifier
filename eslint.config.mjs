@@ -76,6 +76,7 @@ export default tseslint.config(
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/no-non-null-assertion': 'off',
       'n/no-unpublished-imports': 'off',
+      'n/no-unpublished-import': 'off',
       'n/no-missing-import': 'off',
     },
   },

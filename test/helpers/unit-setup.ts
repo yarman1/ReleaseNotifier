@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 
-vi.mock('@/lib/config', () => ({
+vi.mock('../../src/lib/config', () => ({
   env: {
     DATABASE_URL: 'postgresql://test:test@localhost:5432/test',
     REDIS_URL: 'redis://localhost:6379',

@@ -1,12 +1,12 @@
 import { Queue, Worker, type Job } from 'bullmq';
 import type { Redis } from 'ioredis';
 import type { FastifyBaseLogger } from 'fastify';
-import { checkRepoExists, getLatestReleaseTag } from '@/lib/github.js';
-import type { SubscriptionRepository } from '@/modules/subscriptions/subscription.repository';
+import { checkRepoExists, getLatestReleaseTag } from '../lib/github.js';
+import type { SubscriptionRepository } from '../modules/subscriptions/subscription.repository';
 import type { SendMailOptions } from 'nodemailer';
-import { sendDeactivationEmails } from '@/lib/mailer-notifications';
+import { sendDeactivationEmails } from '../lib/mailer-notifications';
 import createError from 'http-errors';
-import { HTTP_STATUS_CODES } from '@/consts/https-statuses.consts';
+import { HTTP_STATUS_CODES } from '../consts/https-statuses.consts';
 
 const QUEUE_NAME = 'release-check';
 

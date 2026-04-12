@@ -1,11 +1,11 @@
 import Fastify from 'fastify';
 import type { FastifyInstance } from 'fastify';
-import prismaPlugin from '@/plugins/prisma';
-import redisPlugin from '@/plugins/redis';
-import mailerPlugin from '@/plugins/mailer';
-import authenticatePlugin from '@/plugins/authenticate';
-import errorHandlerPlugin from '@/plugins/error-handler';
-import subscriptionsRoutes from '@/modules/subscriptions/subscription.routes';
+import prismaPlugin from '../../src/plugins/prisma';
+import redisPlugin from '../../src/plugins/redis';
+import mailerPlugin from '../../src/plugins/mailer';
+import authenticatePlugin from '../../src/plugins/authenticate';
+import errorHandlerPlugin from '../../src/plugins/error-handler';
+import subscriptionsRoutes from '../../src/modules/subscriptions/subscription.routes';
 
 export async function buildTestApp(): Promise<FastifyInstance> {
   const app = Fastify({ logger: false });

@@ -1,6 +1,6 @@
 import type { Redis } from 'ioredis';
 import createError from 'http-errors';
-import { HTTP_STATUS_CODES } from '@/consts/https-statuses.consts';
+import { HTTP_STATUS_CODES } from '../consts/https-statuses.consts';
 import type { FastifyBaseLogger } from 'fastify';
 
 const GITHUB_API_BASE = 'https://api.github.com';

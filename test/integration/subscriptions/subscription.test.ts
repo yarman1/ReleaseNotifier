@@ -1,17 +1,17 @@
-import { env } from '@/lib/config';
+import { env } from '../../../src/lib/config';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import type { FastifyInstance } from 'fastify';
 import { buildTestApp } from '../../helpers/build-app';
 import { prisma } from '../../helpers/db';
-import { SubscriptionStatus } from '@/generated/prisma/client';
+import { SubscriptionStatus } from '../../../src/generated/prisma/client';
 import createError from 'http-errors';
 
-vi.mock('@/lib/github', () => ({
+vi.mock('../../../src/lib/github', () => ({
   checkRepoExists: vi.fn().mockResolvedValue(undefined),
   getLatestReleaseTag: vi.fn().mockResolvedValue('v1.0.0'),
 }));
 
-vi.mock('@/lib/mailer-notifications', () => ({
+vi.mock('../../../src/lib/mailer-notifications', () => ({
   sendConfirmationEmail: vi.fn().mockResolvedValue(undefined),
   sendDeactivationEmails: vi.fn().mockResolvedValue(undefined),
   sendNewReleaseEmail: vi.fn().mockResolvedValue(undefined),
@@ -75,7 +75,7 @@ describe('POST /subscribe', () => {
   });
 
   it('should return 404 if repo does not exist on GitHub', async () => {
-    const { checkRepoExists } = await import('@/lib/github');
+    const { checkRepoExists } = await import('../../../src/lib/github');
     vi.mocked(checkRepoExists).mockRejectedValueOnce(createError.NotFound('Repository not found'));
 
     const res = await app.inject({
@@ -129,7 +129,7 @@ describe('POST /subscribe', () => {
   });
 
   it('should return 503 if GitHub API is unavailable', async () => {
-    const { checkRepoExists } = await import('@/lib/github');
+    const { checkRepoExists } = await import('../../../src/lib/github');
     vi.mocked(checkRepoExists).mockRejectedValueOnce(
       createError.ServiceUnavailable('GitHub unavailable'),
     );
@@ -156,7 +156,7 @@ describe('GET /confirm/:token', () => {
 
     const res = await app.inject({
       method: 'GET',
-      url: `/confirm/${sub.token}`,
+      url: `/confirm/${sub.token as string}`,
     });
 
     expect(res.statusCode).toBe(200);
@@ -185,7 +185,7 @@ describe('GET /confirm/:token', () => {
 
     const res = await app.inject({
       method: 'GET',
-      url: `/confirm/${sub.token}`,
+      url: `/confirm/${sub.token as string}`,
     });
 
     expect(res.statusCode).toBe(200);
@@ -207,7 +207,7 @@ describe('GET /unsubscribe/:token', () => {
 
     const res = await app.inject({
       method: 'GET',
-      url: `/unsubscribe/${sub.token}`,
+      url: `/unsubscribe/${sub.token as string}`,
     });
 
     expect(res.statusCode).toBe(200);
@@ -227,7 +227,7 @@ describe('GET /unsubscribe/:token', () => {
 
     const res = await app.inject({
       method: 'GET',
-      url: `/unsubscribe/${sub.token}`,
+      url: `/unsubscribe/${sub.token as string}`,
     });
 
     expect(res.statusCode).toBe(200);
@@ -256,7 +256,7 @@ describe('GET /unsubscribe/:token', () => {
 
     const res = await app.inject({
       method: 'GET',
-      url: `/unsubscribe/${sub.token}`,
+      url: `/unsubscribe/${sub.token as string}`,
     });
 
     expect(res.statusCode).toBe(200);

@@ -1,9 +1,9 @@
-import { env } from '@/lib/config.js';
+import { env } from '../lib/config.js';
 import type { SendMailOptions } from 'nodemailer';
-import type { Subscription } from '@/generated/prisma/client';
-import { deactivationEmailHtml } from '@/lib/emails/deactivation.email.js';
-import { confirmationEmailHtml } from '@/lib/emails/confirmation.email.js';
-import { newReleaseEmailHtml } from '@/lib/emails/new-release.email.js';
+import type { Subscription } from '../generated/prisma/client';
+import { deactivationEmailHtml } from '../lib/emails/deactivation.email.js';
+import { confirmationEmailHtml } from '../lib/emails/confirmation.email.js';
+import { newReleaseEmailHtml } from '../lib/emails/new-release.email.js';
 
 export async function sendDeactivationEmails(
   byEmail: Map<string, string[]>,
