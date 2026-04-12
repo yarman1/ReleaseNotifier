@@ -8,31 +8,29 @@ export default tseslint.config(
   {
     ignores: ['dist/', 'node_modules/', 'coverage/', '**/*.d.ts', 'prettier.config.js'],
   },
-
   eslint.configs.recommended,
   pluginN.configs['flat/recommended'],
   ...tseslint.configs.strictTypeChecked,
-
   {
-    files: ['test/**/*.ts'],
-    settings: {
-      node: {
-        allowModules: ['vitest'],
-      },
-    },
+    files: ['src/**/*.ts'],
     languageOptions: {
       parser: tseslint.parser,
       parserOptions: {
-        project: true,
+        project: './tsconfig.json',
         tsconfigRootDir: import.meta.dirname,
       },
       globals: { ...globals.node },
     },
     rules: {
       'n/no-missing-import': 'off',
-      'import/no-useless-path-segments': 'off',
       '@typescript-eslint/explicit-function-return-type': 'error',
       '@typescript-eslint/explicit-member-accessibility': 'error',
+      '@typescript-eslint/restrict-template-expressions': [
+        'error',
+        {
+          allowNumber: true,
+        },
+      ],
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/no-misused-promises': 'error',
@@ -55,13 +53,20 @@ export default tseslint.config(
           ignoreVoidOperator: true,
         },
       ],
-
       'n/no-process-exit': 'error',
       'n/prefer-global/process': ['error', 'always'],
     },
   },
   {
     files: ['test/**/*.ts'],
+    languageOptions: {
+      parser: tseslint.parser,
+      parserOptions: {
+        project: './tsconfig.test.json',
+        tsconfigRootDir: import.meta.dirname,
+      },
+      globals: { ...globals.node },
+    },
     settings: {
       node: {
         allowModules: ['vitest', 'dotenv'],
@@ -71,6 +76,13 @@ export default tseslint.config(
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/no-non-null-assertion': 'off',
       'n/no-unpublished-imports': 'off',
+      'n/no-missing-import': 'off',
+    },
+  },
+  {
+    files: ['**/generated/**/*.ts', 'src/**/*.ts'],
+    rules: {
+      'n/no-unpublished-import': 'off',
     },
   },
   prettier,

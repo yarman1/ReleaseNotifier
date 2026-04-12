@@ -17,7 +17,6 @@ const subscriptionsRoutes: FastifyPluginAsync = async (fastify) => {
     fastify.mailer.sendMail.bind(fastify.mailer),
   );
 
-  // Public endpoints
   fastify.get('/confirm/:token', { schema: confirmSubscriptionSchema }, async (request, reply) => {
     const { token } = request.params as { token: string };
     await service.confirmSubscription(token);
@@ -30,7 +29,6 @@ const subscriptionsRoutes: FastifyPluginAsync = async (fastify) => {
     return reply.status(200).send({ message: 'Unsubscribed successfully' });
   });
 
-  // Authenticated endpoints
   fastify.post(
     '/subscribe',
     {
@@ -45,6 +43,7 @@ const subscriptionsRoutes: FastifyPluginAsync = async (fastify) => {
     },
   );
 
+  // Authenticated endpoint
   fastify.get(
     '/subscriptions',
     {
@@ -57,6 +56,8 @@ const subscriptionsRoutes: FastifyPluginAsync = async (fastify) => {
       return reply.status(200).send(subscriptions);
     },
   );
+
+  return Promise.resolve();
 };
 
 export default fp(subscriptionsRoutes, {

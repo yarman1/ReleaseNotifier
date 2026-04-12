@@ -20,6 +20,8 @@ const authenticatePlugin: FastifyPluginAsync = async (fastify) => {
       }
     },
   );
+
+  return Promise.resolve();
 };
 
 export default fp(authenticatePlugin, { name: 'authenticate' });

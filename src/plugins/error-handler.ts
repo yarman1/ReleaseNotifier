@@ -1,5 +1,5 @@
 import fp from 'fastify-plugin';
-import { FastifyError } from 'fastify';
+import type { FastifyError } from 'fastify';
 
 export default fp(
   async (app) => {
@@ -11,11 +11,13 @@ export default fp(
       }
 
       reply.status(status).send({
-        error: err.name ?? 'InternalServerError',
+        error: err.name,
         message: status < 500 ? err.message : 'Internal server error',
         statusCode: status,
       });
     });
+
+    return Promise.resolve();
   },
   { name: 'error-handler' },
 );
