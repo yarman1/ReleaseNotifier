@@ -6,6 +6,7 @@ COPY package*.json ./
 RUN npm ci
 
 COPY prisma ./prisma
+COPY prisma.config.ts ./
 COPY tsconfig*.json ./
 COPY src ./src
 
@@ -20,6 +21,7 @@ COPY package*.json ./
 RUN npm ci --only=production
 
 COPY prisma ./prisma
+COPY prisma.config.ts ./
 COPY --from=builder /app/src/generated ./src/generated
 RUN npx prisma generate
 
