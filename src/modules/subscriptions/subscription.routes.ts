@@ -1,5 +1,4 @@
 import type { FastifyPluginAsync } from 'fastify';
-import fp from 'fastify-plugin';
 import { SubscriptionService } from './subscription.service.js';
 import { SubscriptionRepository } from './subscription.repository.js';
 import {
@@ -60,7 +59,4 @@ const subscriptionsRoutes: FastifyPluginAsync = async (fastify) => {
   return Promise.resolve();
 };
 
-export default fp(subscriptionsRoutes, {
-  name: 'subscriptions-routes',
-  dependencies: ['prisma', 'redis', 'mailer', 'authenticate'],
-});
+export default subscriptionsRoutes;

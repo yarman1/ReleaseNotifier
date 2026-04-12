@@ -15,7 +15,7 @@ export async function buildTestApp(): Promise<FastifyInstance> {
   await app.register(mailerPlugin, { testing: true } as Record<string, unknown>);
   await app.register(authenticatePlugin);
   await app.register(errorHandlerPlugin);
-  await app.register(subscriptionsRoutes, { prefix: '/api' });
+  await app.register(subscriptionsRoutes);
 
   return app;
 }

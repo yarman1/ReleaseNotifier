@@ -27,8 +27,8 @@ export function buildApp(opts: Record<string, unknown> = {}): FastifyInstance {
 
   app.register(autoload, {
     dir: join(__dirname, 'modules'),
-    matchFilter: /routes\.ts$/,
-    options: { prefix: '/api' },
+    matchFilter: /routes\.(ts|js)$/,
+    dirNameRoutePrefix: false,
   });
 
   app.register(staticPlugin, {
