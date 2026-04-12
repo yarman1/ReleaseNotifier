@@ -7,3 +7,24 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum SubscriptionStatus {
+  PENDING
+  ACTIVE
+  INACTIVE
+}
+
+model Subscription {
+  id            Int                @id @default(autoincrement())
+  email         String
+  repo          String
+  token         String?            @unique @default(uuid())
+  status        SubscriptionStatus @default(PENDING)
+  last_seen_tag String?
+  created_at    DateTime           @default(now())
+  updated_at    DateTime           @updatedAt
+
+  @@unique([email, repo])
+  @@index([repo])
+  @@index([token])
+}
