@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Release Notifier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap"
+          rel="stylesheet"/>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0a0a0f;
+            --surface: #111118;
+            --border: #1e1e2e;
+            --border-bright: #2e2e4e;
+            --text: #e8e8f0;
+            --text-muted: #6b6b8a;
+            --accent: #7c6af7;
+            --accent-dim: #3d3580;
+            --accent-glow: rgba(124, 106, 247, 0.15);
+            --success: #4ade80;
+            --error: #f87171;
+            --warning: #fbbf24;
+        }
+
+        html, body {
+            height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Mono', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px),
+            linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 48px 48px;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(124, 106, 247, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            z-index: 1;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            margin-bottom: 2.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .logo-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.4rem;
+            line-height: 1.15;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+        }
+
+        .title em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-dim), transparent);
+        }
+
+        .field {
+            margin-bottom: 1.25rem;
+        }
+
+        .field:last-of-type {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 13px;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        input {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border-bright);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: var(--text);
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input.has-prefix {
+            padding-left: 36px;
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        input.error {
+            border-color: var(--error);
+            box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.1);
+        }
+
+        .field-error {
+            font-size: 11px;
+            color: var(--error);
+            margin-top: 6px;
+            display: none;
+        }
+
+        .field-error.visible {
+            display: block;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 16px;
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+        }
+
+        button[type="submit"]:hover:not(:disabled) {
+            opacity: 0.9;
+            box-shadow: 0 0 20px rgba(124, 106, 247, 0.4);
+        }
+
+        button[type="submit"]:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        button[type="submit"]:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .spinner {
+            display: none;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner.visible {
+            display: block;
+        }
+
+        .toast {
+            margin-top: 1rem;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 12px;
+            line-height: 1.6;
+            display: none;
+            border: 1px solid;
+            animation: fadeUp 0.3s ease both;
+        }
+
+        .toast.visible {
+            display: block;
+        }
+
+        .toast.success {
+            background: rgba(74, 222, 128, 0.08);
+            border-color: rgba(74, 222, 128, 0.25);
+            color: var(--success);
+        }
+
+        .toast.error-toast {
+            background: rgba(248, 113, 113, 0.08);
+            border-color: rgba(248, 113, 113, 0.25);
+            color: var(--error);
+        }
+
+        .toast.warning {
+            background: rgba(251, 191, 36, 0.08);
+            border-color: rgba(251, 191, 36, 0.25);
+            color: var(--warning);
+        }
+
+        .toast-title {
+            font-weight: 500;
+            margin-bottom: 2px;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+        }
+
+        .footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 11px;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">⚡</div>
+            <span class="logo-text">Release Notifier</span>
+        </div>
+        <h1 class="title">Stay ahead of<br/><em>every release.</em></h1>
+        <p class="subtitle">Get notified by email whenever a new GitHub release drops.</p>
+    </div>
+
+    <div class="card">
+        <form id="subscribeForm" novalidate>
+            <div class="field">
+                <label for="email">Email address</label>
+                <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                />
+                <div class="field-error" id="emailError">Enter a valid email address.</div>
+            </div>
+
+            <div class="field">
+                <label for="repo">GitHub repository</label>
+                <div class="input-wrap">
+                    <span class="input-prefix">gh/</span>
+                    <input
+                            type="text"
+                            id="repo"
+                            name="repo"
+                            class="has-prefix"
+                            placeholder="owner/repo"
+                            autocomplete="off"
+                            spellcheck="false"
+                    />
+                </div>
+                <div class="field-error" id="repoError">Use the format: owner/repo (e.g. godotengine/godot)</div>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <div class="btn-inner">
+                    <div class="spinner" id="spinner"></div>
+                    <span id="btnText">Subscribe</span>
+                </div>
+            </button>
+        </form>
+
+        <div class="toast" id="toast">
+            <div class="toast-title" id="toastTitle"></div>
+            <div id="toastMessage"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Confirmation email will be sent after subscribing.
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('subscribeForm');
+    const emailInput = document.getElementById('email');
+    const repoInput = document.getElementById('repo');
+    const submitBtn = document.getElementById('submitBtn');
+    const spinner = document.getElementById('spinner');
+    const btnText = document.getElementById('btnText');
+    const toast = document.getElementById('toast');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastMessage = document.getElementById('toastMessage');
+    const emailError = document.getElementById('emailError');
+    const repoError = document.getElementById('repoError');
+
+    const REPO_RE = /^[\w.-]+\/[\w.-]+$/;
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setLoading(on) {
+        submitBtn.disabled = on;
+        spinner.classList.toggle('visible', on);
+        btnText.textContent = on ? 'Subscribing...' : 'Subscribe';
+    }
+
+    function showToast(type, title, message) {
+        toast.className = `toast visible ${type}`;
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+    }
+
+    function clearToast() {
+        toast.className = 'toast';
+    }
+
+    function validate() {
+        let ok = true;
+
+        if (!EMAIL_RE.test(emailInput.value.trim())) {
+            emailInput.classList.add('error');
+            emailError.classList.add('visible');
+            ok = false;
+        } else {
+            emailInput.classList.remove('error');
+            emailError.classList.remove('visible');
+        }
+
+        if (!REPO_RE.test(repoInput.value.trim())) {
+            repoInput.classList.add('error');
+            repoError.classList.add('visible');
+            ok = false;
+        } else {
+            repoInput.classList.remove('error');
+            repoError.classList.remove('visible');
+        }
+
+        return ok;
+    }
+
+    [emailInput, repoInput].forEach(input => {
+        input.addEventListener('input', () => {
+            input.classList.remove('error');
+            input.id === 'email'
+                ? emailError.classList.remove('visible')
+                : repoError.classList.remove('visible');
+            clearToast();
+        });
+    });
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearToast();
+
+        if (!validate()) return;
+
+        const email = emailInput.value.trim();
+        const repo = repoInput.value.trim();
+
+        setLoading(true);
+
+        try {
+            const res = await fetch('/subscribe', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({email, repo}),
+            });
+
+            const data = await res.json().catch(() => ({}));
+
+            if (res.ok) {
+                showToast('success', 'Check your inbox', `Confirmation email sent to ${email}.`);
+                form.reset();
+            } else if (res.status === 400) {
+                showToast('error-toast', 'Invalid input', data.message ?? 'Please check your inputs.');
+            } else if (res.status === 404) {
+                showToast('error-toast', 'Repo not found', `${repo} doesn't exist on GitHub.`);
+            } else if (res.status === 409) {
+                showToast('warning', 'Already subscribed', `${email} is already subscribed to ${repo}.`);
+            } else if (res.status === 503) {
+                showToast('warning', 'GitHub unavailable', 'Could not verify the repository. Try again shortly.');
+            } else {
+                showToast('error-toast', 'Something went wrong', `Unexpected error (${res.status}). Please try again.`);
+            }
+        } catch {
+            showToast('error-toast', 'Network error', 'Could not reach the server. Check your connection.');
+        } finally {
+            setLoading(false);
+        }
+    });
+</script>
+</body>
+</html>

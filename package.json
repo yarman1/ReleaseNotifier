@@ -2,6 +2,7 @@
   "name": "release-notifier",
   "version": "1.0.0",
   "description": "",
+  "type": "commonjs",
   "homepage": "https://github.com/yarman1/ReleaseNotifier#readme",
   "bugs": {
     "url": "https://github.com/yarman1/ReleaseNotifier/issues"
@@ -9,6 +10,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yarman1/ReleaseNotifier.git"
+  },
+  "engines": {
+    "node": ">=21.0.0"
   },
   "license": "MIT",
   "author": "Yaroslav Hordiienko",
@@ -19,13 +23,13 @@
     "start": "node dist/server.js",
     "test": "vitest run",
     "test:unit": "vitest run --project unit",
-    "test:int": "vitest run --project integration",
+    "test:int": "prisma migrate deploy && vitest run --project integration",
     "test:watch": "vitest --project unit",
     "typecheck": "tsc --noEmit",
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
-    "lint": "eslint .",
+    "lint": "eslint src --ext .ts",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -35,19 +39,26 @@
     "@fastify/cors": "^11.2.0",
     "@fastify/helmet": "^13.0.2",
     "@fastify/sensible": "^6.0.4",
+    "@fastify/static": "^9.1.0",
     "@fastify/swagger": "^9.7.0",
     "@fastify/swagger-ui": "^5.2.5",
     "@prisma/adapter-pg": "^7.7.0",
     "@prisma/client": "^7.7.0",
+    "bullmq": "^5.73.3",
     "fastify": "^5.8.4",
     "fastify-plugin": "^5.1.0",
+    "http-errors": "^2.0.1",
     "ioredis": "^5.10.1",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^8.0.5",
     "pg": "^8.20.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/http-errors": "^2.0.5",
     "@types/node": "^25.5.2",
+    "@types/nodemailer": "^8.0.0",
     "@types/pg": "^8.20.0",
     "@types/supertest": "^7.2.0",
     "@vitest/coverage-v8": "^4.1.3",
@@ -58,12 +69,15 @@
     "eslint-plugin-prettier": "^5.5.5",
     "fastify-tsconfig": "^3.0.0",
     "globals": "^17.4.0",
+    "pino-pretty": "^13.1.3",
     "prettier": "^3.8.1",
     "prisma": "^7.7.0",
     "supertest": "^7.2.2",
+    "tsconfig-paths": "^4.2.0",
     "tsx": "^4.21.0",
     "typescript": "^6.0.2",
     "typescript-eslint": "^8.58.1",
+    "vite-plugin-node": "^8.0.0",
     "vitest": "^4.1.3"
   },
   "overrides": {

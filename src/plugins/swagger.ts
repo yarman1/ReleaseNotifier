@@ -1,7 +1,7 @@
-import fp from 'fastify-plugin'
-import swagger from '@fastify/swagger'
-import swaggerUi from '@fastify/swagger-ui'
-import { env } from '@/lib/config'
+import fp from 'fastify-plugin';
+import swagger from '@fastify/swagger';
+import swaggerUi from '@fastify/swagger-ui';
+import { env } from '../lib/config.js';
 
 export default fp(
   async (app) => {
@@ -26,7 +26,7 @@ export default fp(
         security: [{ apiKey: [] }],
         tags: [],
       },
-    })
+    });
     if (env.NODE_ENV !== 'production') {
       await app.register(swaggerUi, {
         routePrefix: '/docs',
@@ -36,8 +36,8 @@ export default fp(
           tryItOutEnabled: true,
         },
         staticCSP: true,
-      })
+      });
     }
   },
   { name: 'swagger' },
-)
+);
