@@ -9,7 +9,18 @@ on:
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
-
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/release_notifier_test
+      REDIS_URL: redis://localhost:6379
+      SMTP_HOST: smtp.example.com
+      SMTP_PORT: "587"
+      SMTP_USER: test@example.com
+      SMTP_PASS: test
+      APP_URL: http://localhost:3000
+      API_KEY: test-api-key
+      GITHUB_TOKEN: ${{ secrets.TOKEN_GITHUB }}
+      LOG_LEVEL: silent
     services:
       postgres:
         image: postgres:16-alpine
@@ -57,16 +68,5 @@ jobs:
         run: npm run test:unit
 
       - name: Run integration tests
-        env:
-          NODE_ENV: test
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/release_notifier_test
-          REDIS_URL: redis://localhost:6379
-          SMTP_HOST: smtp.example.com
-          SMTP_PORT: "587"
-          SMTP_USER: test@example.com
-          SMTP_PASS: test
-          APP_URL: http://localhost:3000
-          API_KEY: test-api-key
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LOG_LEVEL: silent
+
         run: npm run test:int
